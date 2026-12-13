@@ -57,14 +57,14 @@ Built as a portfolio project to demonstrate full-stack development with the Lara
 
 ```bash
 git clone https://github.com/muniza-sultan/Tenanzo.git
-cd tenanzo
+cd Tenanzo
 
 cp .env.example .env
 # Set DB_CONNECTION, DB_DATABASE, DB_USERNAME, DB_PASSWORD in .env
 
 composer install
 php artisan key:generate
-php artisan migrate --seeder=SeedTestData
+php artisan migrate --seed --seeder=SeedTestData
 
 npm install && npm run dev
 php artisan serve
