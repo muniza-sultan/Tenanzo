@@ -1,10 +1,15 @@
 <script setup>
-import { Head } from '@inertiajs/vue3';
+import { Head, usePoll } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 
 defineProps({
     applications: Array,
 });
+
+// Reload only the applications prop every 15 seconds, so a landlord's
+// decision shows up without a manual refresh. Inertia pauses polling
+// while the tab is in the background.
+usePoll(15000, { only: ['applications'] });
 
 const statusColor = (status) => ({
     pending:  'bg-yellow-100 text-yellow-800',

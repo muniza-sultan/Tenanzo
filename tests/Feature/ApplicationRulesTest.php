@@ -112,3 +112,25 @@ test('a tenant only sees their own applications', function () {
             ->has('applications', 2)
         );
 });
+
+test('the tenant dashboard poll picks up a new decision', function () {
+    $tenant      = User::factory()->create(['role' => 'tenant']);
+    $application = Application::factory()->create(['tenant_id' => $tenant->id]);
+
+    $this->actingAs($tenant)->get('/my-applications')
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('applications.0.status', 'pending')
+            ->reloadOnly('applications', function (Assert $reload) use ($application) {
+                $reload->where('applications.0.status', 'pending');
+            })
+        );
+
+    $application->update(['status' => 'approved']);
+
+    $this->actingAs($tenant)->get('/my-applications')
+        ->assertInertia(fn (Assert $page) => $page
+            ->reloadOnly('applications', fn (Assert $reload) => $reload
+                ->where('applications.0.status', 'approved')
+            )
+        );
+});

@@ -52,14 +52,12 @@ class ApplicationController extends Controller
 
     public function myApplications()
     {
-        $applications = auth()->user()
-            ->applications()
-            ->with('property')
-            ->latest()
-            ->get();
-
         return Inertia::render('Dashboard/TenantView', [
-            'applications' => $applications,
+            'applications' => fn () => auth()->user()
+                ->applications()
+                ->with('property')
+                ->latest()
+                ->get(),
         ]);
     }
 
