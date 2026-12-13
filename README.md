@@ -6,6 +6,24 @@ A rental application manager for small landlords. Landlords list properties, ten
 
 Built as a portfolio project to demonstrate full-stack development with the Laravel + Vue 3 + Inertia.js stack.
 
+## Screenshots
+
+**Property listing** - public page, no login required.
+
+![Property listing](docs/screenshots/listing.png)
+
+**Landlord dashboard** - properties with incoming applications; approve or reject with an optional note.
+
+![Landlord dashboard](docs/screenshots/landlord-dashboard.png)
+
+**Apply for a property** - tenants submit a cover message, income and desired move-in date.
+
+![Property detail and application form](docs/screenshots/apply.png)
+
+**Tenant dashboard** - application status badges and the landlord's note.
+
+![Tenant dashboard](docs/screenshots/tenant-dashboard.png)
+
 ---
 
 ## Stack
