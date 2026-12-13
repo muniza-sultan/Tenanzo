@@ -38,15 +38,15 @@ class PropertyController extends Controller
     }
 
     public function store(Request $request)
-    {   
-        abort_if(!$request->user()->isLandlord(), 403);
-        
+    {
+        abort_if(! $request->user()->isLandlord(), 403);
+
         $validated = $request->validate([
-            'title'        => 'required|string|max:255',
-            'address'      => 'required|string|max:255',
+            'title' => 'required|string|max:255',
+            'address' => 'required|string|max:255',
             'monthly_rent' => 'required|numeric|min:0',
-            'bedrooms'     => 'required|integer|min:1',
-            'description'  => 'nullable|string',
+            'bedrooms' => 'required|integer|min:1',
+            'description' => 'nullable|string',
         ]);
 
         $request->user()->properties()->create($validated);
@@ -59,12 +59,12 @@ class PropertyController extends Controller
         abort_if($request->user()->id !== $property->user_id, 403);
 
         $validated = $request->validate([
-            'title'        => 'required|string|max:255',
-            'address'      => 'required|string|max:255',
+            'title' => 'required|string|max:255',
+            'address' => 'required|string|max:255',
             'monthly_rent' => 'required|numeric|min:0',
-            'bedrooms'     => 'required|integer|min:1',
-            'description'  => 'nullable|string',
-            'is_active'    => 'boolean',
+            'bedrooms' => 'required|integer|min:1',
+            'description' => 'nullable|string',
+            'is_active' => 'boolean',
         ]);
 
         $property->update($validated);

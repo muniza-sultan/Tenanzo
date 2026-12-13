@@ -1,7 +1,7 @@
 <?php
 
-use App\Models\User;
 use App\Models\Property;
+use App\Models\User;
 
 test('guests can view property listings', function () {
     Property::factory()->create(['title' => 'Test Apartment']);
@@ -16,11 +16,11 @@ test('landlord can create a property', function () {
     $landlord = User::factory()->create(['role' => 'landlord']);
 
     $response = $this->actingAs($landlord)->post('/properties', [
-        'title'        => 'New Flat in Munich',
-        'address'      => 'Marienplatz 1, Munich',
+        'title' => 'New Flat in Munich',
+        'address' => 'Marienplatz 1, Munich',
         'monthly_rent' => 1500,
-        'bedrooms'     => 2,
-        'description'  => 'Nice flat',
+        'bedrooms' => 2,
+        'description' => 'Nice flat',
     ]);
 
     $response->assertRedirect('/dashboard');
@@ -31,10 +31,10 @@ test('tenant cannot create a property', function () {
     $tenant = User::factory()->create(['role' => 'tenant']);
 
     $response = $this->actingAs($tenant)->post('/properties', [
-        'title'        => 'Sneaky Flat',
-        'address'      => 'Nowhere',
+        'title' => 'Sneaky Flat',
+        'address' => 'Nowhere',
         'monthly_rent' => 1000,
-        'bedrooms'     => 1,
+        'bedrooms' => 1,
     ]);
 
     $response->assertStatus(403);

@@ -8,9 +8,9 @@ use Inertia\Testing\AssertableInertia as Assert;
 function applicationPayload(array $overrides = []): array
 {
     return array_merge([
-        'message'        => 'Quiet tenant, stable job.',
+        'message' => 'Quiet tenant, stable job.',
         'monthly_income' => 3500,
-        'move_in_date'   => now()->addMonth()->toDateString(),
+        'move_in_date' => now()->addMonth()->toDateString(),
     ], $overrides);
 }
 
@@ -47,7 +47,7 @@ test('a guest is sent to login when applying', function () {
 });
 
 test('the move-in date must be in the future', function () {
-    $tenant   = User::factory()->create(['role' => 'tenant']);
+    $tenant = User::factory()->create(['role' => 'tenant']);
     $property = Property::factory()->create();
 
     $this->actingAs($tenant)
@@ -60,9 +60,9 @@ test('the move-in date must be in the future', function () {
 });
 
 test('a landlord cannot decide on applications for another landlord\'s property', function () {
-    $owner       = User::factory()->create(['role' => 'landlord']);
-    $otherLord   = User::factory()->create(['role' => 'landlord']);
-    $property    = Property::factory()->create(['user_id' => $owner->id]);
+    $owner = User::factory()->create(['role' => 'landlord']);
+    $otherLord = User::factory()->create(['role' => 'landlord']);
+    $property = Property::factory()->create(['user_id' => $owner->id]);
     $application = Application::factory()->create(['property_id' => $property->id]);
 
     $this->actingAs($otherLord)
@@ -73,8 +73,8 @@ test('a landlord cannot decide on applications for another landlord\'s property'
 });
 
 test('only approved or rejected are valid decisions', function () {
-    $landlord    = User::factory()->create(['role' => 'landlord']);
-    $property    = Property::factory()->create(['user_id' => $landlord->id]);
+    $landlord = User::factory()->create(['role' => 'landlord']);
+    $property = Property::factory()->create(['user_id' => $landlord->id]);
     $application = Application::factory()->create(['property_id' => $property->id]);
 
     $this->actingAs($landlord)
@@ -85,13 +85,13 @@ test('only approved or rejected are valid decisions', function () {
 });
 
 test('rejecting an application stores the landlord note', function () {
-    $landlord    = User::factory()->create(['role' => 'landlord']);
-    $property    = Property::factory()->create(['user_id' => $landlord->id]);
+    $landlord = User::factory()->create(['role' => 'landlord']);
+    $property = Property::factory()->create(['user_id' => $landlord->id]);
     $application = Application::factory()->create(['property_id' => $property->id]);
 
     $this->actingAs($landlord)
         ->patch("/applications/{$application->id}/status", [
-            'status'         => 'rejected',
+            'status' => 'rejected',
             'landlord_notes' => 'Property already taken.',
         ])
         ->assertRedirect();
@@ -114,13 +114,13 @@ test('a tenant only sees their own applications', function () {
 });
 
 test('the tenant dashboard poll picks up a new decision', function () {
-    $tenant      = User::factory()->create(['role' => 'tenant']);
+    $tenant = User::factory()->create(['role' => 'tenant']);
     $application = Application::factory()->create(['tenant_id' => $tenant->id]);
 
     $this->actingAs($tenant)->get('/my-applications')
         ->assertInertia(fn (Assert $page) => $page
             ->where('applications.0.status', 'pending')
-            ->reloadOnly('applications', function (Assert $reload) use ($application) {
+            ->reloadOnly('applications', function (Assert $reload) {
                 $reload->where('applications.0.status', 'pending');
             })
         );

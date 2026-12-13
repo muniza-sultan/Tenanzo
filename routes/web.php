@@ -1,17 +1,11 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
-use Illuminate\Foundation\Application;
-use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 use App\Http\Controllers\ApplicationController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PropertyController;
-
-
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PropertyController::class, 'index'])->name('home');
-
-
 
 Route::middleware(['auth', 'verified'])->group(function () {
     // Profile (Breeze default)
@@ -24,9 +18,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         if (auth()->user()->isLandlord()) {
             return app(ApplicationController::class)->landlordDashboard();
         }
+
         return app(ApplicationController::class)->myApplications();
     })->name('dashboard');
-    Route::get('/properties/create', fn() => inertia('Properties/Form'))->name('properties.create');
+    Route::get('/properties/create', fn () => inertia('Properties/Form'))->name('properties.create');
     Route::post('/properties', [PropertyController::class, 'store'])->name('properties.store');
     Route::patch('/properties/{property}', [PropertyController::class, 'update'])->name('properties.update');
     Route::delete('/properties/{property}', [PropertyController::class, 'destroy'])->name('properties.destroy');
