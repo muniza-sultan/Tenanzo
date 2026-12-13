@@ -12,7 +12,7 @@ test('tenant can apply for a property', function () {
     $response = $this->actingAs($tenant)->post("/properties/{$property->id}/apply", [
         'message'        => 'I am a great tenant',
         'monthly_income' => 3000,
-        'move_in_date'   => '2026-08-01',
+        'move_in_date'   => now()->addMonth()->toDateString(),
     ]);
 
     $response->assertRedirect('/my-applications');
@@ -36,7 +36,7 @@ test('tenant cannot apply twice for the same property', function () {
     $response = $this->actingAs($tenant)->post("/properties/{$property->id}/apply", [
         'message'        => 'Trying again',
         'monthly_income' => 3000,
-        'move_in_date'   => '2026-08-01',
+        'move_in_date'   => now()->addMonth()->toDateString(),
     ]);
 
     $response->assertStatus(409);

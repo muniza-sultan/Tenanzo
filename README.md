@@ -1,5 +1,7 @@
 # Tenanzo
 
+![Tests](https://github.com/muniza-sultan/Tenanzo/actions/workflows/tests.yml/badge.svg)
+
 A rental application manager for small landlords. Landlords list properties, tenants submit applications, and both sides track status in real time.
 
 Built as a portfolio project to demonstrate full-stack development with the Laravel + Vue 3 + Inertia.js stack.
@@ -7,8 +9,6 @@ Built as a portfolio project to demonstrate full-stack development with the Lara
 ---
 
 ## Live demo
-
-🔗 **[tenanzo.up.railway.app](https://tenanzo.up.railway.app)** *(update this after deploying)*
 
 ### Test accounts
 
